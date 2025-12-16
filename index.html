@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spline + Radio Buttons</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+ <H1>Selecciona el color </H1>
+<main class="container">
+  <!-- Radios -->
+  <div class="options">
+    <label class="radio-group radio-yellow">
+      <input type="radio" name="color" id="radio1" checked />
+    </label>
+
+    <label class="radio-group radio-pink">
+      <input type="radio" name="color" id="radio2" />
+    </label>
+  </div>
+
+ 
+  <!-- Spline -->
+  <div class="spline-wrapper">
+    <canvas id="canvas3d"></canvas>
+  </div>
+</main>
+
+  <!-- Spline Runtime -->
+  <script type="module">
+    import { Application } from 'https://unpkg.com/@splinetool/runtime@1.0.54/build/runtime.js';
+
+    const canvas = document.getElementById('canvas3d');
+    const spline = new Application(canvas);
+
+    spline.load('https://prod.spline.design/RXYvrhCZOOCxvaxc/scene.splinecode')
+      .then(() => {
+
+        const radio1 = document.getElementById('radio1');
+        const radio2 = document.getElementById('radio2');
+
+        radio1.addEventListener('change', () => {
+          if (radio1.checked) {
+            spline.setVariables({
+              Naranja: 100,
+              Rosa: 0
+            });
+          }
+        });
+
+        radio2.addEventListener('change', () => {
+          if (radio2.checked) {
+            spline.setVariables({
+              Naranja: 0,
+              Rosa: 100
+            });
+          }
+        });
+
+      });
+  </script>
+
+</body>
+</html>

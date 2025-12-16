@@ -1,0 +1,76 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f5f5;
+}
+
+/* Layout fijo */
+.container {
+  display: flex;
+  gap: 40px;
+  padding: 30px 40px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+/* Radios */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Radio grande */
+.radio-group input[type="radio"] {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Punto interno grande */
+.radio-group input[type="radio"]:checked::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 🎯 Colores */
+.radio-yellow input {
+  border: 3px solid #FFAE00;
+}
+.radio-yellow input:checked::before {
+  background: #FFAE00;
+}
+
+.radio-pink input {
+  border: 3px solid #ED9FD7;
+}
+.radio-pink input:checked::before {
+  background: #ED9FD7;
+}
+
+/* 🔒 Spline tamaño fijo */
+.spline-wrapper {
+  width: 400px;      /* tamaño fijo */
+  height: 400px;     /* tamaño fijo */
+  flex-shrink: 0;    /* evita que se encoja */
+}
+
+#canvas3d {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
